@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пульс · Утренняя сводка</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg width="35" height="35" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="11" fill="#6248ea" />
+            <path
+              d="M7 19h5l4-9 5 16 3-9h5"
+              fill="none"
+              stroke="white"
+              stroke-width="2.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >Пульс</strong
+        ><span class="divider">Аналитика магазина</span
+        ><button
+          id="settings"
+          aria-label="Настройки"
+          title="Настройки подключений"
+        >
+          <i data-i="settings"></i>Настройки</button
+        ><button class="primary" id="upload">
+          <i data-i="upload"></i>Загрузить CSV</button
+        ><input id="file" hidden type="file" accept=".csv" />
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Утренняя сводка</h1>
+          <div id="subtitle"></div>
+        </div>
+        <button id="source"></button>
+      </section>
+      <div id="metrics"></div>
+      <div class="columns">
+        <section class="card list">
+          <div class="top">
+            <h2>Товары</h2>
+            <button
+              id="download"
+              title="Скачать сводку"
+              aria-label="Скачать сводку"
+            >
+              <i data-i="download"></i>
+            </button>
+          </div>
+          <div class="tabs">
+            <button class="active" id="issues"></button
+            ><button id="all"></button>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <aside class="card">
+          <div class="top">
+            <h2><i data-i="spark"></i>План на утро</h2>
+            <small id="status"></small>
+          </div>
+          <div id="plan"></div>
+          <div id="notice"></div>
+          <button id="ai"><i data-i="spark"></i>Подобрать действия с AI</button>
+          <button id="preview" class="primary">
+            <i data-i="send"></i>Сводка в Telegram
+          </button>
+        </aside>
+      </div>
+      <footer>
+        <span id="foot"></span
+        ><a href="/sample.csv" download>Скачать пример CSV</a>
+      </footer>
+    </main>
+    <dialog>
+      <div class="top">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Закрыть">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
